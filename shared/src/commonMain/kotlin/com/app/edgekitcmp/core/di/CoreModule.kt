@@ -1,5 +1,6 @@
 package com.app.edgekitcmp.core.di
 
+import com.app.edgekitcmp.core.database.databaseModule
 import com.app.edgekitcmp.core.network.di.networkModule
 import com.app.edgekitcmp.features.app.di.appModule
 import com.app.edgekitcmp.features.home.di.homeModule
@@ -11,6 +12,7 @@ val coreModules = listOf(
     homeModule,
     settingsModule,
     snackBarModule,
-    networkModule
+    networkModule,
+    databaseModule
 )
 
