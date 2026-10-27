@@ -61,6 +61,7 @@ abstract class BaseViewModel<VS>(
     /** Launches in viewModelScope. Failures go to [onError], cancellation does not. */
     protected fun launch(
         onError: (Throwable) -> Unit = ::onUnhandledError,
+        finished: () -> Unit = {},
         block: suspend CoroutineScope.() -> Unit,
     ): Job = viewModelScope.launch {
         try {
@@ -69,6 +70,8 @@ abstract class BaseViewModel<VS>(
             throw e
         } catch (t: Throwable) {
             onError(t)
+        } finally {
+            finished()
         }
     }
 

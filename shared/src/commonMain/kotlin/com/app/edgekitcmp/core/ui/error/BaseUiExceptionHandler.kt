@@ -13,6 +13,7 @@ abstract class BaseUiExceptionHandler {
     protected abstract fun evaluateException(e: Throwable): OneTimeEvent?
 
     protected fun trackException(e: Throwable) {
+        e.printStackTrace()
         // TODO: send to analytics / crash reporting
     }
 }

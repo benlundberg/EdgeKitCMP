@@ -8,8 +8,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.app.edgekitcmp.core.ui.model.BaseEvent
 import com.app.edgekitcmp.core.ui.model.OneTimeEvent
+import com.app.edgekitcmp.core.ui.model.UiText
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 
 @Composable
 fun CustomSnackBarEffect(
@@ -25,28 +27,40 @@ fun CustomSnackBarEffect(
                 snackbarEventFlow.collect { event ->
                     onEvent?.invoke(event)
 
-                    launch {
-                        when (event) {
-                            is BaseEvent.ShowMessage -> {
-                                snackBarHostState.showSnackBar(
-                                    message = event.message,
-                                    type = event.type
-                                )
+                    this@repeatOnLifecycle.launch {
+                        if (event is BaseEvent) {
+                            val message = when (val msg = when (event) {
+                                is BaseEvent.ShowMessage -> event.message
+                                is BaseEvent.ShowError -> event.message
+                                is BaseEvent.ShowSuccess -> event.message
+                            }) {
+                                is UiText.Plain -> msg.value
+                                is UiText.Resource -> getString(msg.res, *msg.args)
+                                else -> ""
                             }
 
-                            is BaseEvent.ShowError -> {
-                                snackBarHostState.showSnackBar(
-                                    message = event.message,
-                                    type = SnackBarType.ERROR
-                                )
-                            }
+                            when (event) {
+                                is BaseEvent.ShowMessage -> {
+                                    snackBarHostState.showSnackBar(
+                                        message = message,
+                                        type = event.type
+                                    )
+                                }
 
-                            is BaseEvent.ShowSuccess -> {
-                                snackBarHostState.showSnackBar(
-                                    message = event.message,
-                                    type = SnackBarType.SUCCESS,
-                                    duration = SnackbarDuration.Short
-                                )
+                                is BaseEvent.ShowError -> {
+                                    snackBarHostState.showSnackBar(
+                                        message = message,
+                                        type = SnackBarType.ERROR
+                                    )
+                                }
+
+                                is BaseEvent.ShowSuccess -> {
+                                    snackBarHostState.showSnackBar(
+                                        message = message,
+                                        type = SnackBarType.SUCCESS,
+                                        duration = SnackbarDuration.Short
+                                    )
+                                }
                             }
                         }
                     }

@@ -4,6 +4,7 @@ import com.app.edgekitcmp.core.network.client.createHttpClient
 import com.app.edgekitcmp.core.network.factory.httpClientEngine
 import io.ktor.client.engine.HttpClientEngine
 import kotlinx.serialization.json.Json
+import org.koin.core.module.Module
 import org.koin.dsl.module
 
 val networkModule = module {
@@ -18,3 +19,5 @@ val networkModule = module {
         )
     }
 }
+
+expect val observerModule: Module

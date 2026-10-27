@@ -3,6 +3,8 @@ package com.app.edgekitcmp.core.ui.nav
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import com.app.edgekitcmp.features.ecommerce.products.details.ui.nav.productDetailsNav
+import com.app.edgekitcmp.features.ecommerce.products.ui.nav.productsNav
 import com.app.edgekitcmp.features.home.ui.nav.HomeRoute
 import com.app.edgekitcmp.features.home.ui.nav.homeNav
 import com.app.edgekitcmp.features.settings.ui.nav.settingsNav
@@ -19,5 +21,9 @@ fun NavigationComponent(
         homeNav(navHostController)
         settingsNav(navHostController)
         snackBarNav(navHostController)
+
+        // Ecommerce
+        productsNav(navHostController)
+        productDetailsNav(navHostController)
     }
 }
