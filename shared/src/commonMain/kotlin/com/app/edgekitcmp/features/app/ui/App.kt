@@ -7,23 +7,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.rememberNavController
-import com.app.edgekitcmp.core.di.coreModules
+import com.app.edgekitcmp.core.ui.locale.LocalAppLocale
 import com.app.edgekitcmp.core.ui.nav.NavigationComponent
 import com.app.edgekitcmp.core.ui.theme.AppTheme
-import com.app.edgekitcmp.core.ui.locale.LocalAppLocale
 import com.app.edgekitcmp.features.settings.domain.model.ThemeMode
-import org.koin.compose.KoinApplication
 import org.koin.compose.viewmodel.koinViewModel
-import org.koin.dsl.koinConfiguration
 
 @Composable
 fun App() {
-    KoinApplication(
-        configuration = koinConfiguration(declaration = { modules(coreModules) }),
-        content = {
-            AppContent()
-        }
-    )
+    AppContent()
 }
 
 @Composable
