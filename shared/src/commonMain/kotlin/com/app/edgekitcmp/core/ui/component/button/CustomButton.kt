@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.adamglin.phosphoricons.RegularGroup
 import com.adamglin.phosphoricons.regular.Alarm
 import com.adamglin.phosphoricons.regular.Axe
+import com.app.edgekitcmp.core.ui.preview.BasePreview
 import com.app.edgekitcmp.core.ui.theme.AppTheme
 import com.app.edgekitcmp.core.ui.theme.bold
 
@@ -86,8 +87,11 @@ fun CustomButton(
     ) {
         leadingIcon?.let { icon ->
             icon()
-            Spacer(modifier = Modifier.width(
-                AppTheme.spacings.s))
+            Spacer(
+                modifier = Modifier.width(
+                    AppTheme.spacings.s
+                )
+            )
         }
         Text(
             text = label.uppercase(),
@@ -95,8 +99,11 @@ fun CustomButton(
             textAlign = TextAlign.Center
         )
         trailingIcon?.let { icon ->
-            Spacer(modifier = Modifier.width(
-                AppTheme.spacings.s))
+            Spacer(
+                modifier = Modifier.width(
+                    AppTheme.spacings.s
+                )
+            )
             icon()
         }
     }
@@ -105,53 +112,66 @@ fun CustomButton(
 @Composable
 @Preview(showBackground = true)
 private fun CustomButtonsLightPreview() {
-    AppTheme {
-        Column(
-            modifier = Modifier.padding(
-                AppTheme.spacings.m
-            ),
-            verticalArrangement = Arrangement.spacedBy(AppTheme.spacings.m)
-        ) {
-            CustomButton(
-                label = "Primary",
-                onClick = {},
-                modifier = Modifier.fillMaxWidth()
-            )
-            CustomButton(
-                label = "Secondary",
-                buttonStyle = ButtonStyle.Secondary,
-                onClick = {},
-                modifier = Modifier.fillMaxWidth()
-            )
-            CustomButton(
-                label = "Text",
-                buttonStyle = ButtonStyle.Text,
-                onClick = {},
-                modifier = Modifier.fillMaxWidth()
-            )
-            CustomButton(
-                label = "Leading Icon",
-                buttonStyle = ButtonStyle.Secondary,
-                onClick = {},
-                modifier = Modifier.fillMaxWidth(),
-                leadingIcon = {
-                    Icon(
-                        imageVector = RegularGroup.Alarm,
-                        contentDescription = null
-                    )
-                }
-            )
-            CustomButton(
-                label = "Trailing icon",
-                onClick = {},
-                modifier = Modifier.fillMaxWidth(),
-                trailingIcon = {
-                    Icon(
-                        imageVector = RegularGroup.Axe,
-                        contentDescription = null
-                    )
-                }
-            )
-        }
+    BasePreview {
+        PreviewContent()
+    }
+}
+
+@Composable
+@Preview(showBackground = true)
+private fun CustomButtonsDarkPreview() {
+    BasePreview(darkTheme = true) {
+        PreviewContent()
+    }
+}
+
+@Composable
+private fun PreviewContent() {
+    Column(
+        modifier = Modifier.padding(
+            AppTheme.spacings.m
+        ),
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacings.m)
+    ) {
+        CustomButton(
+            label = "Primary",
+            onClick = {},
+            modifier = Modifier.fillMaxWidth()
+        )
+        CustomButton(
+            label = "Secondary",
+            buttonStyle = ButtonStyle.Secondary,
+            onClick = {},
+            modifier = Modifier.fillMaxWidth()
+        )
+        CustomButton(
+            label = "Text",
+            buttonStyle = ButtonStyle.Text,
+            onClick = {},
+            modifier = Modifier.fillMaxWidth()
+        )
+        CustomButton(
+            label = "Leading Icon",
+            buttonStyle = ButtonStyle.Secondary,
+            onClick = {},
+            modifier = Modifier.fillMaxWidth(),
+            leadingIcon = {
+                Icon(
+                    imageVector = RegularGroup.Alarm,
+                    contentDescription = null
+                )
+            }
+        )
+        CustomButton(
+            label = "Trailing icon",
+            onClick = {},
+            modifier = Modifier.fillMaxWidth(),
+            trailingIcon = {
+                Icon(
+                    imageVector = RegularGroup.Axe,
+                    contentDescription = null
+                )
+            }
+        )
     }
 }
