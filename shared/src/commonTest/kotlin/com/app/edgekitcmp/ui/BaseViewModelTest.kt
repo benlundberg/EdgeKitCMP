@@ -1,6 +1,11 @@
 package com.app.edgekitcmp.ui
 
+import com.app.edgekitcmp.core.analytics.AnalyticsTracker
 import com.app.edgekitcmp.core.ui.model.event.OneTimeEvent
+import dev.mokkery.MockMode
+import dev.mokkery.matcher.any
+import dev.mokkery.mock
+import dev.mokkery.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -56,11 +61,13 @@ class BaseViewModelTest {
 
     @Test
     fun `unhandled error becomes a one-time event`() = runTest {
-        val handler = object : com.app.edgekitcmp.core.ui.error.BaseUiExceptionHandler() {
+        val analyticsTracker = mock<AnalyticsTracker>(MockMode.autofill)
+        val handler = object : com.app.edgekitcmp.core.ui.error.BaseUiExceptionHandler(analyticsTracker) {
             override fun evaluateException(e: Throwable) = TestEvent
         }
         val vm = CounterViewModel(handler)
         vm.failWith(IllegalStateException("boom"))
         assertEquals(TestEvent, vm.eventsFlow.first())
+        verify { analyticsTracker.trackException(any()) }
     }
 }
