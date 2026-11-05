@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidedValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import platform.Foundation.NSLocale
+import platform.Foundation.NSLocaleCountryCode
 import platform.Foundation.NSUserDefaults
 import platform.Foundation.currentLocale
 import platform.Foundation.localeIdentifier
@@ -22,4 +23,7 @@ actual object LocalAppLocale {
         }
         return LocalLocale provides (value ?: NSLocale.currentLocale.localeIdentifier)
     }
+
+    actual val currentCountryCode: String
+        get() = NSLocale.currentLocale.objectForKey(NSLocaleCountryCode) as? String ?: ""
 }

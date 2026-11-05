@@ -1,6 +1,8 @@
 package com.app.edgekitcmp.core.permission
 
-import org.koin.core.module.Module
+import org.koin.dsl.bind
+import org.koin.dsl.module
 
-actual val permissionModule: Module
-    get() = TODO("Not yet implemented")
+actual val permissionModule = module {
+    single { IosPermissionProvider() } bind  PermissionProvider::class
+}

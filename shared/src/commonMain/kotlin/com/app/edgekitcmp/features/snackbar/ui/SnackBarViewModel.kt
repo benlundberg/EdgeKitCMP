@@ -3,8 +3,8 @@ package com.app.edgekitcmp.features.snackbar.ui
 import com.app.edgekitcmp.features.snackbar.ui.model.SnackBarUiState
 import com.app.edgekitcmp.core.ui.BaseViewModel
 import com.app.edgekitcmp.core.ui.component.snackbar.SnackBarType
-import com.app.edgekitcmp.core.ui.model.BaseEvent
-import com.app.edgekitcmp.core.ui.model.UiText
+import com.app.edgekitcmp.core.ui.model.event.BaseEvent
+import com.app.edgekitcmp.core.ui.model.text.UiText
 
 class SnackBarViewModel : BaseViewModel<SnackBarUiState>(SnackBarUiState()) {
 

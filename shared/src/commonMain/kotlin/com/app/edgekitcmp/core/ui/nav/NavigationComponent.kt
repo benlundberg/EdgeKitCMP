@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.app.edgekitcmp.features.components.ui.nav.componentsNav
+import com.app.edgekitcmp.features.ecommerce.favorites.ui.nav.favoritesNav
 import com.app.edgekitcmp.features.ecommerce.products.details.ui.nav.productDetailsNav
 import com.app.edgekitcmp.features.ecommerce.products.ui.nav.productsNav
 import com.app.edgekitcmp.features.home.ui.nav.HomeRoute
@@ -27,5 +28,6 @@ fun NavigationComponent(
         // Ecommerce
         productsNav(navHostController)
         productDetailsNav(navHostController)
+        favoritesNav(navHostController)
     }
 }

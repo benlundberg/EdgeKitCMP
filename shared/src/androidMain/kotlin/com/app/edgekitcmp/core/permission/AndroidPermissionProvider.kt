@@ -2,7 +2,6 @@ package com.app.edgekitcmp.core.permission
 
 import android.Manifest
 import android.app.Application
-import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.ComponentActivity
@@ -12,8 +11,6 @@ import androidx.core.content.ContextCompat
 import com.app.edgekitcmp.core.permission.model.Permission
 import com.app.edgekitcmp.core.permission.model.PermissionState
 import kotlinx.coroutines.CancellableContinuation
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 

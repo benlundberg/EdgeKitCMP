@@ -1,10 +1,20 @@
 package com.app.edgekitcmp.features.components.ui.model
 
-import com.app.edgekitcmp.core.ui.model.TextFieldType
-import com.app.edgekitcmp.core.ui.model.UiDropdownItemModel
-import com.app.edgekitcmp.core.ui.model.UiDropdownModel
-import com.app.edgekitcmp.core.ui.model.UiText
-import com.app.edgekitcmp.core.ui.model.UiTextFieldModel
+import com.app.edgekitcmp.core.ui.locale.LocalAppLocale
+import com.app.edgekitcmp.core.ui.model.input.TextFieldType
+import com.app.edgekitcmp.core.ui.model.input.UiDatePickerModel
+import com.app.edgekitcmp.core.ui.model.input.UiDropdownItemModel
+import com.app.edgekitcmp.core.ui.model.input.UiDropdownModel
+import com.app.edgekitcmp.core.ui.model.input.UiPhoneFieldModel
+import com.app.edgekitcmp.core.ui.model.input.UiPhonePrefixModel
+import com.app.edgekitcmp.core.ui.model.text.UiText
+import com.app.edgekitcmp.core.ui.model.input.UiTextFieldModel
+import com.app.edgekitcmp.core.ui.model.input.UiTimePickerModel
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atStartOfDayIn
+import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.todayIn
+import kotlin.time.Clock
 
 data class ComponentsUiState(
     val textField: UiTextFieldModel = UiTextFieldModel(
@@ -19,9 +29,7 @@ data class ComponentsUiState(
         placeholder = UiText.Plain("Search...")
     ),
     val dropDrown: UiDropdownModel = UiDropdownModel(
-        model = UiTextFieldModel(
-            label = UiText.Plain("Drop down")
-        ),
+        label = UiText.Plain("Drop down"),
         items = listOf(
             UiDropdownItemModel(
                 id = "1",
@@ -35,12 +43,11 @@ data class ComponentsUiState(
                 id = "3",
                 text = UiText.Plain("Item 3")
             )
-        )
+        ),
+        isReadyOnly = true
     ),
     val filterDropDrown: UiDropdownModel = UiDropdownModel(
-        model = UiTextFieldModel(
-            label = UiText.Plain("Filter drop down")
-        ),
+        label = UiText.Plain("Filter drop down"),
         items = listOf(
             UiDropdownItemModel(
                 id = "1",
@@ -61,15 +68,33 @@ data class ComponentsUiState(
             UiDropdownItemModel(
                 id = "5",
                 text = UiText.Plain("Item 5")
-            ),
-            UiDropdownItemModel(
-                id = "6",
-                text = UiText.Plain("Item 6")
-            ),
-            UiDropdownItemModel(
-                id = "7",
-                text = UiText.Plain("Item 7")
-            ),
+            )
         )
+    ),
+    val datePicker: UiDatePickerModel = UiDatePickerModel(
+        selectedDate = null,
+        label = UiText.Plain("Date"),
+        minDate = Clock.System.todayIn(TimeZone.currentSystemDefault())
+            .atStartOfDayIn(TimeZone.currentSystemDefault())
+            .toEpochMilliseconds(),
+        isReadyOnly = true
+    ),
+    val editField: UiTextFieldModel = UiTextFieldModel(
+        label = UiText.Plain("Edit"),
+        singleLine = false
+    ),
+    val phoneField: UiPhoneFieldModel = UiPhoneFieldModel(
+        label = UiText.Plain("Phone number"),
+        prefixModel = UiPhonePrefixModel(
+            countryCode = LocalAppLocale.currentCountryCode.uppercase(),
+            phonePrefix = UiPhoneFieldModel.selectablePrefixes.find { it.countryCode.equals(
+                LocalAppLocale.currentCountryCode, ignoreCase = true) }?.phonePrefix
+        ),
+
+    ),
+    val timeField: UiTimePickerModel = UiTimePickerModel(
+        selectedHour = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).hour,
+        selectedMinute = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).minute,
+        label = UiText.Plain("Select time")
     )
 )

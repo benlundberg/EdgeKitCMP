@@ -13,7 +13,7 @@ import com.app.edgekitcmp.core.ui.component.snackbar.CustomSnackBarEffect
 import com.app.edgekitcmp.core.ui.component.snackbar.CustomSnackBarHost
 import com.app.edgekitcmp.core.ui.component.snackbar.CustomSnackBarHostState
 import com.app.edgekitcmp.core.ui.component.topbar.CustomTopBar
-import com.app.edgekitcmp.core.ui.model.OneTimeEvent
+import com.app.edgekitcmp.core.ui.model.event.OneTimeEvent
 import com.app.edgekitcmp.core.ui.theme.AppTheme
 import kotlinx.coroutines.flow.Flow
 

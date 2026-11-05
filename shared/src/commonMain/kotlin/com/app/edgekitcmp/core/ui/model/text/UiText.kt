@@ -1,4 +1,4 @@
-package com.app.edgekitcmp.core.ui.model
+package com.app.edgekitcmp.core.ui.model.text
 
 import org.jetbrains.compose.resources.StringResource
 

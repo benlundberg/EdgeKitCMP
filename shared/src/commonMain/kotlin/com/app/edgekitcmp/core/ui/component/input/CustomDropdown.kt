@@ -17,16 +17,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.adamglin.phosphoricons.RegularGroup
 import com.adamglin.phosphoricons.regular.CaretDown
+import com.app.edgekitcmp.core.ui.component.input.base.BaseInputField
+import com.app.edgekitcmp.core.ui.component.input.base.BaseInputWrapper
 import com.app.edgekitcmp.core.ui.component.label.asString
-import com.app.edgekitcmp.core.ui.model.UiDropdownItemModel
-import com.app.edgekitcmp.core.ui.model.UiDropdownModel
+import com.app.edgekitcmp.core.ui.model.input.UiDropdownItemModel
+import com.app.edgekitcmp.core.ui.model.input.UiDropdownModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomDropdown(
     model: UiDropdownModel,
     onItemSelected: (UiDropdownItemModel) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isFullWidth: Boolean = true
 ) {
     var isExpanded by remember { mutableStateOf(false) }
 
@@ -37,20 +40,25 @@ fun CustomDropdown(
     ) {
         val selectedText = model.selectedItem?.text?.asString() ?: ""
 
-        CustomTextField(
-            model = model.model.copy(text = selectedText),
-            onValueChange = {},
-            trailingIcon = {
-                Icon(
-                    imageVector = RegularGroup.CaretDown,
-                    contentDescription = null
-                )
-            },
-            isReadOnly = true,
-            modifier = Modifier
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
-                .fillMaxWidth()
-        )
+        BaseInputWrapper(
+            label = model.label,
+            hasError = model.hasError,
+            error = model.error,
+        ) {
+            BaseInputField(
+                model = model.copy(value = selectedText),
+                onValueChange = { },
+                trailingIcon = {
+                    Icon(
+                        imageVector = RegularGroup.CaretDown,
+                        contentDescription = null
+                    )
+                },
+                modifier = Modifier
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
+                    .then(if (isFullWidth) Modifier.fillMaxWidth() else Modifier)
+            )
+        }
 
         ExposedDropdownMenu(
             expanded = isExpanded,

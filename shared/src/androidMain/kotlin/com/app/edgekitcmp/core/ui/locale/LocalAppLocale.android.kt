@@ -12,6 +12,10 @@ import java.util.Locale
 @Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
 actual object LocalAppLocale {
 
+    actual val currentCountryCode: String
+        get() = Locale.getDefault().country
+            .ifEmpty { Resources.getSystem().configuration.locales[0].country }
+
     @Composable
     actual infix fun provides(value: String?): ProvidedValue<*> {
         val configuration = LocalConfiguration.current
@@ -24,7 +28,9 @@ actual object LocalAppLocale {
 
         // 2) Tell AppCompat / the system, for persistence and Android resources.
         SideEffect {
-            if (AppCompatDelegate.getApplicationLocales().toLanguageTags() != wanted.toLanguageTags()) {
+            if (AppCompatDelegate.getApplicationLocales()
+                    .toLanguageTags() != wanted.toLanguageTags()
+            ) {
                 AppCompatDelegate.setApplicationLocales(wanted)
             }
         }

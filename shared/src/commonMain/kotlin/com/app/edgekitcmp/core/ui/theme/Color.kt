@@ -4,8 +4,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-val primary = Color(0xFFF0088FF)
-val secondary = Color(0xFF9A3EF8)
+val primary = Color(0xFF5B5FC7)
+val secondary = Color(0xFF3AA89B)
 
 val white = Color(0xFFFFFFFF)
 val gray50 = Color(0xFFF4F5F7)
@@ -19,13 +19,12 @@ val gray900 = Color(0xFF212121)
 val gray950 = Color(0xFF141414)
 val black = Color(0xFF322F35)
 
-val error = Color(0xFFED6677)
-val warning = Color(0xFFF7B86E)
-val success = Color(0xFF9ABB70)
-val info = Color(0xFF2BC6EB)
+val red = Color(0xFFFF6B5E)
+val orange = Color(0xFFF7B538)
+val green = Color(0xFFA7C4A0)
 
-val lightBackground = Color(0xFFF4F5F7)
-val darkBackground = Color(0xFF212121)
+val lightBackground = Color(0xFFF8FAFC)
+val darkBackground = Color(0xFF272727)
 
 val colors = Color(
     lightBackground = lightBackground,
@@ -34,10 +33,9 @@ val colors = Color(
     secondary = secondary,
     white = white,
     black = black,
-    error = error,
-    warning = warning,
-    success = success,
-    info = info,
+    red = red,
+    orange = orange,
+    green = green,
     gray50 = gray50,
     gray100 = gray100,
     gray200 = gray200,
@@ -57,10 +55,9 @@ data class Color(
     val secondary: Color,
     val white: Color,
     val black: Color,
-    val error: Color,
-    val warning: Color,
-    val success: Color,
-    val info: Color,
+    val red: Color,
+    val orange: Color,
+    val green: Color,
     val gray50: Color,
     val gray100: Color,
     val gray200: Color,

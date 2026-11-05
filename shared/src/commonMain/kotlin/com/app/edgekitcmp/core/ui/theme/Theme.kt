@@ -13,26 +13,30 @@ private val darkColorPalette = darkColorScheme(
     primary = primary,
     secondary = secondary,
     background = darkBackground,
-    error = error,
+    error = red,
     surface = darkBackground,
     onSurface = white,
     onPrimary = white,
     onBackground = white,
     onSecondary = white,
-    surfaceContainer = black
+    surfaceContainer = black,
+    surfaceVariant = gray600,
+    onSurfaceVariant = white,
 )
 
 private val lightColorPalette = lightColorScheme(
     primary = primary,
     secondary = secondary,
     background = lightBackground,
-    error = error,
+    error = red,
     surface = lightBackground,
     onPrimary = white,
     onSurface = black,
     onBackground = black,
     onSecondary = white,
-    surfaceContainer = white
+    surfaceContainer = white,
+    surfaceVariant = gray100,
+    onSurfaceVariant = black,
 )
 
 val LocalIsDarkTheme = staticCompositionLocalOf<Boolean> {

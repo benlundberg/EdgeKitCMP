@@ -1,7 +1,6 @@
 package com.app.edgekitcmp.ui
 
-import com.app.edgekitcmp.core.ui.error.BaseUiExceptionHandler
-import com.app.edgekitcmp.core.ui.model.OneTimeEvent
+import com.app.edgekitcmp.core.ui.model.event.OneTimeEvent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -34,7 +33,7 @@ class BaseViewModelTest {
         val reported = mutableListOf<Throwable>()
     }
 
-    private object TestEvent : com.app.edgekitcmp.core.ui.model.OneTimeEvent
+    private object TestEvent : OneTimeEvent
 
     @BeforeTest fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
     @AfterTest fun tearDown() = Dispatchers.resetMain()

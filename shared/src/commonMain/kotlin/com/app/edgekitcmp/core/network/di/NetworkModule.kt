@@ -1,5 +1,6 @@
 package com.app.edgekitcmp.core.network.di
 
+import com.app.edgekitcmp.core.config.AppConfig
 import com.app.edgekitcmp.core.network.client.createHttpClient
 import com.app.edgekitcmp.core.network.factory.httpClientEngine
 import io.ktor.client.engine.HttpClientEngine
@@ -15,7 +16,8 @@ val networkModule = module {
             engine = get(),
             json = get(),
             baseUrl = "",
-            isDebug = true,
+            isDebug = AppConfig.isDebug,
+            analyticsTracker = get()
         )
     }
 }

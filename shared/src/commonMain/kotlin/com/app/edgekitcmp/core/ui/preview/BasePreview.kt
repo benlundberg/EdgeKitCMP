@@ -2,6 +2,7 @@ package com.app.edgekitcmp.core.ui.preview
 
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import com.app.edgekitcmp.core.ui.theme.AppTheme
 
 @Composable

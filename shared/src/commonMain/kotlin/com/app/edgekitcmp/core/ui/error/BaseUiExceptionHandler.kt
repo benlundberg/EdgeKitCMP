@@ -1,8 +1,9 @@
 package com.app.edgekitcmp.core.ui.error
 
-import com.app.edgekitcmp.core.ui.model.OneTimeEvent
+import com.app.edgekitcmp.core.analytics.AnalyticsTracker
+import com.app.edgekitcmp.core.ui.model.event.OneTimeEvent
 
-abstract class BaseUiExceptionHandler {
+abstract class BaseUiExceptionHandler(private val analyticsTracker: AnalyticsTracker) {
 
     fun handleException(e: Throwable): OneTimeEvent? {
         trackException(e)
@@ -13,7 +14,6 @@ abstract class BaseUiExceptionHandler {
     protected abstract fun evaluateException(e: Throwable): OneTimeEvent?
 
     protected fun trackException(e: Throwable) {
-        e.printStackTrace()
-        // TODO: send to analytics / crash reporting
+        analyticsTracker.trackException(e)
     }
 }

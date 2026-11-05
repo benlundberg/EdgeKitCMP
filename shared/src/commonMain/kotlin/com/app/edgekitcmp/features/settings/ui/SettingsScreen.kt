@@ -4,13 +4,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -21,10 +21,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.tooling.preview.Preview
-import com.adamglin.PhosphorIcons
-import com.adamglin.phosphoricons.Regular
-import com.adamglin.phosphoricons.regular.Check
 import com.app.edgekitcmp.core.ui.component.scaffold.CustomScaffold
 import com.app.edgekitcmp.core.ui.preview.BasePreview
 import com.app.edgekitcmp.core.ui.theme.AppTheme
@@ -82,12 +80,22 @@ private fun SettingsContent(
             modifier = Modifier
                 .fillMaxWidth()
         ) {
-            ThemeMode.entries.forEachIndexed { index, mode ->
+            ThemeMode.entries.forEach { mode ->
                 SegmentedButton(
                     selected = themeMode == mode,
                     onClick = { onChangeTheme(mode) },
-                    shape = SegmentedButtonDefaults.itemShape(index, ThemeMode.entries.size),
-                ) { Text(text = mode.label(), style = MaterialTheme.typography.bodyLarge) }
+                    shape = RectangleShape,
+                    icon = {},
+                    colors = SegmentedButtonDefaults.colors(
+                        activeContentColor = AppTheme.color.white,
+                        activeContainerColor = AppTheme.color.primary,
+                        activeBorderColor = AppTheme.color.primary,
+                        inactiveBorderColor = AppTheme.color.primary,
+                    ),
+                    contentPadding = PaddingValues(AppTheme.spacings.m)
+                ) {
+                    Text(text = mode.label(), style = MaterialTheme.typography.bodyLarge)
+                }
             }
         }
 
@@ -99,6 +107,7 @@ private fun SettingsContent(
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacings.xxs)
         ) {
             AppLanguage.entries.forEach { language ->
+                val isSelected = appLanguage == language
                 Row(
                     modifier = Modifier
                         .clickable(
@@ -106,19 +115,16 @@ private fun SettingsContent(
                         ) {
                             onChangeLanguage(language)
                         }
-                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .background( if (isSelected) AppTheme.color.primary else MaterialTheme.colorScheme.surfaceContainer)
                         .padding(AppTheme.spacings.m),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         modifier = Modifier.weight(1f),
                         text = language.label(),
-                        style = MaterialTheme.typography.bodyLarge
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = if (isSelected) AppTheme.color.white else MaterialTheme.colorScheme.onSurface
                     )
-
-                    if (appLanguage == language) {
-                        Icon(PhosphorIcons.Regular.Check, null)
-                    }
                 }
             }
         }

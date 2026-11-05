@@ -18,7 +18,9 @@ class AppViewModel(
             permissionProvider.requestPermission(Permission.Notifications)
         }
 
-        settingsRepository.settings.map { it.themeMode to it.appLanguage }.distinctUntilChanged()
+        settingsRepository.settings
+            .map { it.themeMode to it.appLanguage }
+            .distinctUntilChanged()
             .collectToState { state -> copy(themeMode = state.first, appLanguage = state.second) }
     }
 }

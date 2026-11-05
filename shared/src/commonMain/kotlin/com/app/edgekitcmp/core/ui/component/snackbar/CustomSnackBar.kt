@@ -41,17 +41,17 @@ fun CustomSnackBar(
         )
 
         SnackBarType.ERROR -> Pair(
-            AppTheme.color.error,
+            AppTheme.color.red,
             RegularGroup.WarningCircle
         )
 
         SnackBarType.SUCCESS -> Pair(
-            AppTheme.color.success,
+            AppTheme.color.green,
             RegularGroup.CheckCircle
         )
 
         SnackBarType.WARNING -> Pair(
-            AppTheme.color.warning,
+            AppTheme.color.orange,
             RegularGroup.Warning
         )
     }

@@ -6,9 +6,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import com.app.edgekitcmp.core.ui.model.BaseEvent
-import com.app.edgekitcmp.core.ui.model.OneTimeEvent
-import com.app.edgekitcmp.core.ui.model.UiText
+import com.app.edgekitcmp.core.ui.model.event.BaseEvent
+import com.app.edgekitcmp.core.ui.model.event.OneTimeEvent
+import com.app.edgekitcmp.core.ui.model.text.UiText
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString

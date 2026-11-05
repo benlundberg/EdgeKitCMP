@@ -1,6 +1,7 @@
-package com.app.edgekitcmp.core.ui.model
+package com.app.edgekitcmp.core.ui.model.event
 
 import com.app.edgekitcmp.core.ui.component.snackbar.SnackBarType
+import com.app.edgekitcmp.core.ui.model.text.UiText
 
 sealed class BaseEvent() : OneTimeEvent {
     data class ShowMessage(val message: UiText, val type: SnackBarType) : BaseEvent()

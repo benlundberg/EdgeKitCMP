@@ -17,9 +17,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
+import com.app.edgekitcmp.core.ui.component.input.base.BaseInputField
+import com.app.edgekitcmp.core.ui.component.input.base.BaseInputWrapper
 import com.app.edgekitcmp.core.ui.component.label.asString
-import com.app.edgekitcmp.core.ui.model.UiDropdownItemModel
-import com.app.edgekitcmp.core.ui.model.UiDropdownModel
+import com.app.edgekitcmp.core.ui.model.input.UiDropdownItemModel
+import com.app.edgekitcmp.core.ui.model.input.UiDropdownModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,7 +32,7 @@ fun CustomFilterDropdown(
 ) {
     val focusManager = LocalFocusManager.current
     var isExpanded by remember { mutableStateOf(false) }
-    var text by remember { mutableStateOf(model.model.text) }
+    var text by remember { mutableStateOf(model.value) }
 
     // Pre-resolve strings once (asString() may be @Composable, so call it in composition)
     val itemsWithTitles = model.items.map { it to it.text.asString() }
@@ -47,27 +49,34 @@ fun CustomFilterDropdown(
         },
         modifier = modifier
     ) {
-        CustomTextField(
-            model = model.model.copy(text = text),
-            onValueChange = { newText ->
-                text = newText
+        BaseInputWrapper(
+            label = model.label,
+            hasError = model.hasError,
+            error = model.error,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            BaseInputField(
+                model = model.copy(value = text),
+                onValueChange = { newText ->
+                    text = newText
 
-                val exact = itemsWithTitles.firstOrNull { (_, title) ->
-                    title.equals(newText, ignoreCase = true)
-                }?.first
+                    val exact = itemsWithTitles.firstOrNull { (_, title) ->
+                        title.equals(newText, ignoreCase = true)
+                    }?.first
 
-                if (model.selectedItem?.id != exact?.id) onItemSelected(exact)
+                    if (model.selectedItem?.id != exact?.id) onItemSelected(exact)
 
-                isExpanded = newText.isNotEmpty() &&
-                        exact == null &&
-                        itemsWithTitles.any { (_, title) ->
-                            title.startsWith(newText, ignoreCase = true)
-                        }
-            },
-            modifier = Modifier
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable, true)
-                .fillMaxWidth()
-        )
+                    isExpanded = newText.isNotEmpty() &&
+                            exact == null &&
+                            itemsWithTitles.any { (_, title) ->
+                                title.startsWith(newText, ignoreCase = true)
+                            }
+                },
+                modifier = modifier
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable, true)
+                    .fillMaxWidth()
+            )
+        }
 
         if (filtered.isNotEmpty()) {
             ExposedDropdownMenu(

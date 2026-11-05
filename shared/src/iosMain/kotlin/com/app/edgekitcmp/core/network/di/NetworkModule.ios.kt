@@ -1,6 +1,11 @@
 package com.app.edgekitcmp.core.network.di
 
-import org.koin.core.module.Module
+import com.app.edgekitcmp.core.network.IosNetworkObserver
+import com.app.edgekitcmp.core.network.observer.NetworkObserver
+import org.koin.dsl.module
 
-actual val observerModule: Module
-    get() = TODO("Not yet implemented")
+actual val observerModule = module {
+    single<NetworkObserver> {
+        IosNetworkObserver()
+    }
+}
