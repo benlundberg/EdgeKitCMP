@@ -50,6 +50,8 @@ kotlin {
             implementation(libs.sqldelight.android)
         }
         commonMain.dependencies {
+            implementation(project(":ble-api"))
+            implementation(project(":ble"))
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)

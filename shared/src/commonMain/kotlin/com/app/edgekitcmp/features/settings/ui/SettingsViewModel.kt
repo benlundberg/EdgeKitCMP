@@ -1,11 +1,11 @@
 package com.app.edgekitcmp.features.settings.ui
 
+import com.app.edgekitcmp.core.ui.BaseViewModel
 import com.app.edgekitcmp.features.settings.domain.SettingsRepository
+import com.app.edgekitcmp.features.settings.domain.model.AppLanguage
 import com.app.edgekitcmp.features.settings.domain.model.ThemeMode
 import com.app.edgekitcmp.features.settings.ui.error.SettingsUiExceptionHandler
 import com.app.edgekitcmp.features.settings.ui.model.SettingsUiState
-import com.app.edgekitcmp.core.ui.BaseViewModel
-import com.app.edgekitcmp.features.settings.domain.model.AppLanguage
 
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,

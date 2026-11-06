@@ -3,6 +3,7 @@ package com.app.edgekitcmp.features.home.ui.nav
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
+import com.app.edgekitcmp.features.ble.ui.nav.BleRoute
 import com.app.edgekitcmp.features.components.ui.nav.ComponentsRoute
 import com.app.edgekitcmp.features.ecommerce.products.ui.nav.ProductsRoute
 import com.app.edgekitcmp.features.home.ui.HomeScreen
@@ -33,6 +34,10 @@ fun NavGraphBuilder.homeNav(
 
                     UiHomeOptionType.Components -> {
                         navHostController.navigate(ComponentsRoute)
+                    }
+
+                    UiHomeOptionType.Ble -> {
+                        navHostController.navigate(BleRoute)
                     }
                 }
             }

@@ -1,9 +1,11 @@
 package com.app.edgekitcmp.core.di
 
+import com.app.edgekitcmp.ble.mock.di.bleCoreModules
 import com.app.edgekitcmp.core.analytics.di.analyticsModule
 import com.app.edgekitcmp.core.database.databaseModule
 import com.app.edgekitcmp.core.network.di.networkModule
 import com.app.edgekitcmp.features.app.di.appModule
+import com.app.edgekitcmp.features.ble.di.bleModule
 import com.app.edgekitcmp.features.components.di.componentsModule
 import com.app.edgekitcmp.features.ecommerce.di.ecommerceModule
 import com.app.edgekitcmp.features.home.di.homeModule
@@ -19,6 +21,7 @@ val coreModules = listOf(
     databaseModule,
     ecommerceModule,
     componentsModule,
-    analyticsModule
-)
+    analyticsModule,
+    bleModule
+) + bleCoreModules
 

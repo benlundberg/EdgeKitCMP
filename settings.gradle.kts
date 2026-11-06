@@ -29,3 +29,7 @@ dependencyResolutionManagement {
 
 include(":androidApp")
 include(":shared")
+include(":ble-api")
+include(":ble")
+project(":ble").projectDir =
+    file("private/ble").takeIf { it.exists() } ?: file("ble-mock")
