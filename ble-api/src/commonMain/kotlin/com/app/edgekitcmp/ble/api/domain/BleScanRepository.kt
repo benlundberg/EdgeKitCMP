@@ -5,5 +5,9 @@ import com.app.edgekitcmp.ble.api.domain.model.BleScanSettings
 import kotlinx.coroutines.flow.Flow
 
 interface BleScanRepository {
+
+    /**
+     * Scan for BLE devices.
+     */
     fun scan(scanSettings: BleScanSettings = BleScanSettings()): Flow<BleScanResult>
 }

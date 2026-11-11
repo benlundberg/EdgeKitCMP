@@ -1,4 +1,4 @@
-package com.app.edgekitcmp.ble.mock.di
+package com.app.edgekitcmp.ble.di
 
 import com.app.edgekitcmp.ble.api.di.bleApiModule
 import com.app.edgekitcmp.ble.api.domain.BleCommandRepository

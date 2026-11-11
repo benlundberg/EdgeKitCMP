@@ -1,6 +1,6 @@
 package com.app.edgekitcmp.core.di
 
-import com.app.edgekitcmp.ble.mock.di.bleCoreModules
+import com.app.edgekitcmp.ble.di.bleCoreModules
 import com.app.edgekitcmp.core.analytics.di.analyticsModule
 import com.app.edgekitcmp.core.database.databaseModule
 import com.app.edgekitcmp.core.network.di.networkModule

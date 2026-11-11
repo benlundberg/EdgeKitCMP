@@ -1,6 +1,7 @@
 package com.app.edgekitcmp.ble.api.domain.model
 
-sealed class BleCommand<T> {
+sealed class BleCommand<out T> {
+
     data class Read(val target: BleCharacteristic) : BleCommand<ByteArray>()
 
     class Write(
@@ -12,7 +13,11 @@ sealed class BleCommand<T> {
     class Request(
         val target: BleCharacteristic,
         val payload: ByteArray,
+        val responseTarget: BleCharacteristic = target,
+        val isResponse: (ByteArray) -> Boolean = { true }
     ) : BleCommand<ByteArray>()
+
+    data class EnableNotification(val target: BleCharacteristic) : BleCommand<Unit>()
 
     data object RequestMtu : BleCommand<Int>()
 

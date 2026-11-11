@@ -12,7 +12,7 @@ interface BleConnectionRepository {
     /**
      * Connect to a device with the given [address].
      */
-    fun connectToDevice(address: String)
+    suspend fun connectToDevice(address: String)
 
     /**
      * Disconnect from the currently connected device.

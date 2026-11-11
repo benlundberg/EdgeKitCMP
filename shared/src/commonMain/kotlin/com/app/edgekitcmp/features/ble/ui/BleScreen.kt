@@ -112,7 +112,7 @@ private fun BleContent(
                                         is BleConnectionState.LostConnection,
                                         BleConnectionState.Connecting -> AppTheme.color.orange
 
-                                        BleConnectionState.Disconnected -> AppTheme.color.red
+                                        is BleConnectionState.Disconnected -> AppTheme.color.red
                                         BleConnectionState.TurnedOff -> AppTheme.color.gray500
                                         BleConnectionState.TurnedOn -> AppTheme.color.gray100
                                     },

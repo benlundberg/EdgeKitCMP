@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 internal class BleConnectionStateDataSourceImpl : BleConnectionStateDataSource {
 
-    private val _connectionState: MutableStateFlow<BleConnectionState> = MutableStateFlow(BleConnectionState.Disconnected)
+    private val _connectionState: MutableStateFlow<BleConnectionState> = MutableStateFlow(BleConnectionState.Disconnected())
 
     override val connectionState: StateFlow<BleConnectionState>
         get() = _connectionState.asStateFlow()
