@@ -1,4 +1,4 @@
-package com.app.edgekitcmp.core.network
+package com.app.edgekitcmp.core.network.observer
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -9,7 +9,6 @@ import android.net.NetworkCapabilities.TRANSPORT_CELLULAR
 import android.net.NetworkCapabilities.TRANSPORT_ETHERNET
 import android.net.NetworkCapabilities.TRANSPORT_WIFI
 import android.net.NetworkRequest
-import com.app.edgekitcmp.core.network.observer.NetworkObserver
 import com.app.edgekitcmp.core.network.observer.model.NetworkStatus
 import com.app.edgekitcmp.core.network.observer.model.NetworkType
 import kotlinx.coroutines.CoroutineScope

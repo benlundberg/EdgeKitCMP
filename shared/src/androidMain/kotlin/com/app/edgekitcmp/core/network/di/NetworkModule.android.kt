@@ -1,6 +1,6 @@
 package com.app.edgekitcmp.core.network.di
 
-import com.app.edgekitcmp.core.network.AndroidNetworkObserver
+import com.app.edgekitcmp.core.network.observer.AndroidNetworkObserver
 import com.app.edgekitcmp.core.network.observer.NetworkObserver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

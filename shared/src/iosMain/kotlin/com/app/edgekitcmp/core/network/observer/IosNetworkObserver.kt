@@ -1,6 +1,5 @@
-package com.app.edgekitcmp.core.network
+package com.app.edgekitcmp.core.network.observer
 
-import com.app.edgekitcmp.core.network.observer.NetworkObserver
 import com.app.edgekitcmp.core.network.observer.model.NetworkStatus
 import com.app.edgekitcmp.core.network.observer.model.NetworkType
 import kotlinx.coroutines.flow.MutableStateFlow

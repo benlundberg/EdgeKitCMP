@@ -5,7 +5,9 @@ import com.app.edgekitcmp.ble.api.domain.BleConnectionStateRepository
 import com.app.edgekitcmp.ble.api.domain.BleScanRepository
 import com.app.edgekitcmp.ble.api.domain.model.BleConnectionState
 import com.app.edgekitcmp.ble.api.domain.model.BleDevice
-import com.app.edgekitcmp.ble.api.domain.model.BleScanSettings
+import com.app.edgekitcmp.core.notification.NotificationProvider
+import com.app.edgekitcmp.core.notification.model.PushNotificationItem
+import com.app.edgekitcmp.core.notification.model.PushNotificationType
 import com.app.edgekitcmp.core.permission.PermissionProvider
 import com.app.edgekitcmp.core.permission.model.Permission
 import com.app.edgekitcmp.core.permission.model.PermissionState
@@ -26,7 +28,8 @@ class BleViewModel(
     bleConnectionStateRepository: BleConnectionStateRepository,
     private val bleScanRepository: BleScanRepository,
     private val bleConnectionRepository: BleConnectionRepository,
-    private val permissionProvider: PermissionProvider
+    private val permissionProvider: PermissionProvider,
+    private val notificationProvider: NotificationProvider
 ) : BaseViewModel<BleUiState>(initialUiState = BleUiState(), bleUiExceptionHandler) {
 
     private var scanJob: Job? = null
@@ -54,6 +57,17 @@ class BleViewModel(
         ) {
             val permissionState = permissionProvider.requestPermission(Permission.Bluetooth)
             if (permissionState != PermissionState.Granted) return@launch
+
+            val notificationPermission = permissionProvider.requestPermission(Permission.Notifications)
+            if (notificationPermission == PermissionState.Granted) {
+                notificationProvider.send(
+                    model = PushNotificationItem(
+                        type = PushNotificationType.GENERAL,
+                        title = "Scanning...",
+                        text = "Searching for BLE device..."
+                    )
+                )
+            }
 
             setState { it.copy(isScanning = true) }
 
