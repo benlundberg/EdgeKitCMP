@@ -14,7 +14,7 @@ fun NavGraphBuilder.productDetailsNav(
 ) {
     composable<ProductDetailsRoute> {
         ProductDetailsScreen(
-            onBack = { navHostController.popBackStack() },
+            onBack = { navHostController.navigateUp() },
             onNavigateToCart = {  }
         )
     }

@@ -57,7 +57,7 @@ fun CustomButton(
         ButtonStyle.Text -> {
             ButtonDefaults.buttonColors(
                 containerColor = Color.Transparent,
-                contentColor = MaterialTheme.colorScheme.onBackground
+                contentColor = AppTheme.color.primary
             )
         }
 
@@ -73,8 +73,10 @@ fun CustomButton(
         onClick = onClick,
         modifier = modifier
             .then(
-                Modifier
-                    .defaultMinSize(minHeight = BUTTON_HEIGHT.dp)
+                if (buttonStyle is ButtonStyle.Text) Modifier
+                else
+                    Modifier
+                        .defaultMinSize(minHeight = BUTTON_HEIGHT.dp)
             ),
         enabled = enabled,
         colors = colors,

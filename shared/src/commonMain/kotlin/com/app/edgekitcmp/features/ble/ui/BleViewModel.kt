@@ -5,6 +5,10 @@ import com.app.edgekitcmp.ble.api.domain.BleConnectionStateRepository
 import com.app.edgekitcmp.ble.api.domain.BleScanRepository
 import com.app.edgekitcmp.ble.api.domain.model.BleConnectionState
 import com.app.edgekitcmp.ble.api.domain.model.BleDevice
+import com.app.edgekitcmp.ble.api.domain.model.BleScanSettings
+import com.app.edgekitcmp.core.permission.PermissionProvider
+import com.app.edgekitcmp.core.permission.model.Permission
+import com.app.edgekitcmp.core.permission.model.PermissionState
 import com.app.edgekitcmp.core.ui.BaseViewModel
 import com.app.edgekitcmp.core.ui.component.snackbar.SnackBarType
 import com.app.edgekitcmp.core.ui.model.event.BaseEvent
@@ -12,23 +16,30 @@ import com.app.edgekitcmp.core.ui.model.text.UiText
 import com.app.edgekitcmp.features.ble.ui.error.BleUiExceptionHandler
 import com.app.edgekitcmp.features.ble.ui.model.BleUiState
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.receiveAsFlow
 
 class BleViewModel(
     private val bleUiExceptionHandler: BleUiExceptionHandler,
     bleConnectionStateRepository: BleConnectionStateRepository,
     private val bleScanRepository: BleScanRepository,
-    private val bleConnectionRepository: BleConnectionRepository
+    private val bleConnectionRepository: BleConnectionRepository,
+    private val permissionProvider: PermissionProvider
 ) : BaseViewModel<BleUiState>(initialUiState = BleUiState(), bleUiExceptionHandler) {
 
     private var scanJob: Job? = null
+
+    private val intentEventChannel = Channel<Any>(Channel.BUFFERED)
+    val intentEventsFlow = intentEventChannel.receiveAsFlow()
 
     init {
         bleConnectionStateRepository.connectionState.collectToState { connectionState ->
             copy(
                 connectionState = connectionState,
-                connectedDevice = (connectionState as? BleConnectionState.Connected)?.device ?: state.connectedDevice
+                connectedDevice = (connectionState as? BleConnectionState.Connected)?.device
+                    ?: state.connectedDevice
             )
         }
     }
@@ -36,13 +47,16 @@ class BleViewModel(
     fun onScan() {
         scanJob?.cancel()
 
-        setState { it.copy(isScanning = true) }
-
         scanJob = launch(
             onError = {
                 setState { it.copy(isScanning = false) }
             }
         ) {
+            val permissionState = permissionProvider.requestPermission(Permission.Bluetooth)
+            if (permissionState != PermissionState.Granted) return@launch
+
+            setState { it.copy(isScanning = true) }
+
             bleScanRepository.scan()
                 .catch { e ->
                     bleUiExceptionHandler.handleException(e)
@@ -59,20 +73,34 @@ class BleViewModel(
                         )
                     }
                 }.collect { scanResult ->
-                    (scanResult.platformSpecificData as? BleDevice)?.let { device ->
-                        setState { state ->
-                            state.copy(
-                                devices = if (state.devices.any {
-                                        it.address.equals(
-                                            device.address,
-                                            ignoreCase = true
-                                        )
-                                    }) state.devices else state.devices + device
-                            )
+                    when {
+                        scanResult.platformSpecificData is BleDevice -> {
+                            val device = scanResult.platformSpecificData as BleDevice
+                            setState { state ->
+                                state.copy(
+                                    devices = if (state.devices.any {
+                                            it.address.equals(
+                                                device.address,
+                                                ignoreCase = true
+                                            )
+                                        }) state.devices else state.devices + device
+                                )
+                            }
                         }
+
+                        else -> scanResult.platformSpecificData?.let { data ->
+                            intentEventChannel.send(data)
+                        } ?: Unit
                     }
                 }
         }
+    }
+
+    fun onStopScan() {
+        scanJob?.cancel()
+        scanJob = null
+
+        setState { it.copy(isScanning = false) }
     }
 
     fun onConnect(address: String) {

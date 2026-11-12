@@ -57,8 +57,13 @@ class AndroidPermissionProvider(
                     Manifest.permission.POST_NOTIFICATIONS
                 ) else null
 
-                Permission.Bluetooth -> null
-                Permission.Location -> null
+                Permission.Bluetooth -> listOf(
+                    Manifest.permission.BLUETOOTH_SCAN,
+                    Manifest.permission.BLUETOOTH_CONNECT
+                )
+                Permission.Location -> listOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                )
             }
 
             when {

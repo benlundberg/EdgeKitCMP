@@ -7,18 +7,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -26,14 +26,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.adamglin.PhosphorIcons
 import com.adamglin.phosphoricons.FillGroup
@@ -42,8 +42,12 @@ import com.adamglin.phosphoricons.RegularGroup
 import com.adamglin.phosphoricons.fill.Heart
 import com.adamglin.phosphoricons.regular.Heart
 import com.adamglin.phosphoricons.regular.ShoppingCartSimple
+import com.app.edgekitcmp.core.ui.component.input.CustomTextField
 import com.app.edgekitcmp.core.ui.component.loading.CustomLoading
 import com.app.edgekitcmp.core.ui.component.scaffold.CustomScaffold
+import com.app.edgekitcmp.core.ui.model.input.TextFieldType
+import com.app.edgekitcmp.core.ui.model.input.UiTextFieldModel
+import com.app.edgekitcmp.core.ui.model.text.UiText
 import com.app.edgekitcmp.core.ui.preview.BasePreview
 import com.app.edgekitcmp.core.ui.theme.AppTheme
 import com.app.edgekitcmp.core.ui.theme.bold
@@ -111,34 +115,40 @@ private fun ProductsContent(
     selectedCategory: String?,
     onProductSelected: (Int) -> Unit,
     onCategorySelected: (String?) -> Unit,
-    onFavoriteClicked: (Int) -> Unit
-) {
-    Column(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        CategoryList(categories, selectedCategory, onCategorySelected)
-
-        ProductsList(products, onProductSelected, onFavoriteClicked)
-    }
-}
-
-@Composable
-private fun ProductsList(
-    products: List<UiProductModel>,
-    onClick: (Int) -> Unit,
-    onFavoriteClicked: (Int) -> Unit
+    onFavoriteClicked: (Int) -> Unit,
+    scrollState: LazyGridState = rememberLazyGridState(),
 ) {
     LazyVerticalGrid(
+        state = scrollState,
         columns = GridCells.Fixed(2),
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(AppTheme.spacings.m),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacings.m),
-        verticalArrangement = Arrangement.spacedBy(AppTheme.spacings.m)
+        verticalArrangement = Arrangement.spacedBy(AppTheme.spacings.xl),
+        contentPadding = PaddingValues(AppTheme.spacings.m)
     ) {
+        item(span = { GridItemSpan(2) }) {
+            var text by remember { mutableStateOf("") }
+            CustomTextField(
+                model = UiTextFieldModel(
+                    value = text,
+                    placeholder = UiText.Plain("Search & Explore..."),
+                    type = TextFieldType.Search,
+                ),
+                onValueChange = {
+                    text = it
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
+        item(span = { GridItemSpan(2) }) {
+            CategoryList(categories, selectedCategory, onCategorySelected)
+        }
+
         items(products) { item ->
             ProductItemContent(
                 item = item,
-                onClick = onClick,
+                onClick = onProductSelected,
                 onFavoriteClicked = onFavoriteClicked
             )
         }
@@ -154,8 +164,6 @@ private fun ProductItemContent(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(10.dp))
-            .padding(AppTheme.spacings.sm)
             .clickable {
                 onClick(item.id)
             },
@@ -163,9 +171,6 @@ private fun ProductItemContent(
     ) {
         val imageModifier = Modifier
             .aspectRatio(.8f)
-            .clip(
-                RoundedCornerShape(12.dp)
-            )
 
         if (LocalInspectionMode.current) {
             Box(
@@ -175,47 +180,43 @@ private fun ProductItemContent(
             AsyncImage(
                 model = item.image,
                 contentDescription = item.title,
-                modifier = imageModifier.background(AppTheme.color.gray50),
+                modifier = imageModifier,
                 contentScale = ContentScale.Fit
             )
         }
 
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AppTheme.spacings.sm),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text(
-                text = item.title,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.titleMedium
-            )
-            Spacer(modifier = Modifier.height(AppTheme.spacings.xs))
-            Text(
-                text = item.category.uppercase(),
-                style = MaterialTheme.typography.labelSmall,
-                color = AppTheme.color.gray300
-            )
-            Spacer(modifier = Modifier.height(AppTheme.spacings.m))
-
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacings.m)
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(AppTheme.spacings.s)
             ) {
                 Text(
-                    text = "${item.price}€",
-                    style = MaterialTheme.typography.titleLarge.bold,
-                    modifier = Modifier.weight(1f).align(Alignment.CenterVertically),
+                    text = item.title,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodyMedium
                 )
+                Text(
+                    text = "${item.price}€",
+                    style = MaterialTheme.typography.bodyMedium.bold,
+                )
+            }
 
-                IconButton(
-                    onClick = { onFavoriteClicked(item.id) },
-                ) {
-                    Icon(
-                        imageVector = if (item.isFavorite) FillGroup.Heart else RegularGroup.Heart,
-                        contentDescription = null
-                    )
-                }
+            IconButton(
+                onClick = { onFavoriteClicked(item.id) },
+                modifier = Modifier.background(
+                    MaterialTheme.colorScheme.surfaceVariant,
+                    CircleShape
+                )
+            ) {
+                Icon(
+                    imageVector = if (item.isFavorite) FillGroup.Heart else RegularGroup.Heart,
+                    contentDescription = null
+                )
             }
         }
     }
@@ -230,7 +231,6 @@ private fun CategoryList(
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacings.m),
-        contentPadding = PaddingValues(AppTheme.spacings.m)
     ) {
         items(categories) { item ->
             Box(
@@ -257,6 +257,7 @@ private fun CategoryList(
 @Composable
 private fun PreviewContent() {
     ProductsContent(
+        scrollState = rememberLazyGridState(),
         products = listOf(
             UiProductModel(
                 id = 1,
@@ -268,7 +269,7 @@ private fun PreviewContent() {
             ),
             UiProductModel(
                 id = 2,
-                title = "Product 2",
+                title = "Product 5",
                 price = 20.0f,
                 image = "",
                 category = "Category 2",
@@ -279,7 +280,7 @@ private fun PreviewContent() {
                 title = "Product 2",
                 price = 20.0f,
                 image = "",
-                category = "Category 2",
+                category = "Category 4",
                 isFavorite = true
             ),
             UiProductModel(
@@ -287,12 +288,12 @@ private fun PreviewContent() {
                 title = "Product 2",
                 price = 20.0f,
                 image = "",
-                category = "Category 2",
+                category = "Category 3",
                 isFavorite = true
             ),
         ),
         selectedCategory = "Category 1",
-        categories = listOf("Category 1", "Category 2"),
+        categories = listOf("Category 1", "Category 2", "Category 2", "Category 2", "Category 2"),
         onProductSelected = {},
         onCategorySelected = {},
         onFavoriteClicked = {}

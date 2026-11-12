@@ -17,6 +17,7 @@ private val bleModule = module {
         bind<BleCommandRepository>()
         bind<BleScanRepository>()
         bind<BleConnectionStateRepository>()
+        bind<BleNotificationRepository>()
     }
 }
 

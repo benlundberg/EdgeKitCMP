@@ -61,7 +61,7 @@ fun CustomTextField(
     ) {
         BaseInputField(
             model = model,
-            modifier = modifier,
+            modifier = Modifier.fillMaxWidth(),
             onValueChange = {
                 if (it.length <= (model.maxLength ?: Int.MAX_VALUE)) {
                     onValueChange(it)

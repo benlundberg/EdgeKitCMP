@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +37,7 @@ import coil3.compose.AsyncImage
 import com.adamglin.phosphoricons.RegularGroup
 import com.adamglin.phosphoricons.regular.ShoppingCartSimple
 import com.adamglin.phosphoricons.regular.X
+import com.app.edgekitcmp.core.ui.component.button.ButtonStyle
 import com.app.edgekitcmp.core.ui.component.button.CustomButton
 import com.app.edgekitcmp.core.ui.component.loading.CustomLoading
 import com.app.edgekitcmp.core.ui.component.scaffold.CustomScaffold
@@ -93,6 +95,7 @@ private fun FavoritesContent(
                 onRemoveClick = onRemoveClick,
                 onAddToCartClick = onAddToCartClick
             )
+            HorizontalDivider(modifier = Modifier.padding(top = AppTheme.spacings.m))
         }
     }
 }
@@ -108,15 +111,12 @@ private fun FavoriteItemContent(
         modifier = Modifier
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
-            .clip(RoundedCornerShape(10.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .clickable { onItemClick(item.id) }
-            .padding(AppTheme.spacings.m),
+            .clickable { onItemClick(item.id) },
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacings.m)
     ) {
         val imageModifier = Modifier
-            .weight(.40f)
-            .fillMaxHeight()
+            .weight(.30f)
+            .height(160.dp)
             .clip(RoundedCornerShape(12.dp))
 
         if (LocalInspectionMode.current) {
@@ -133,32 +133,27 @@ private fun FavoriteItemContent(
         }
 
         Column(
-            modifier = Modifier.weight(.60f),
+            modifier = Modifier.weight(.60f).fillMaxHeight(),
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacings.m)
         ) {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacings.m)
+                horizontalArrangement = Arrangement.spacedBy(AppTheme.spacings.m),
+                modifier = Modifier.weight(1f)
             ) {
                 Column(
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
                         text = item.title,
-                        style = MaterialTheme.typography.titleMedium.bold,
+                        style = MaterialTheme.typography.labelLarge.bold,
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 2,
                         modifier = Modifier.fillMaxWidth()
                     )
-                    Spacer(modifier = Modifier.height(AppTheme.spacings.xs))
-                    Text(
-                        text = item.category.uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = AppTheme.color.gray300
-                    )
-                    Spacer(modifier = Modifier.height(AppTheme.spacings.m))
+                    Spacer(modifier = Modifier.height(AppTheme.spacings.s))
                     Text(
                         text = "${item.price}€",
-                        style = MaterialTheme.typography.titleLarge.bold
+                        style = MaterialTheme.typography.labelLarge.bold
                     )
                 }
 
@@ -184,7 +179,8 @@ private fun FavoriteItemContent(
                         contentDescription = null
                     )
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.align(Alignment.End),
+                buttonStyle = ButtonStyle.Text
             )
         }
     }
