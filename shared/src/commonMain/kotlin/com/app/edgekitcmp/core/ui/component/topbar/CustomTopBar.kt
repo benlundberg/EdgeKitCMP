@@ -1,5 +1,6 @@
 package com.app.edgekitcmp.core.ui.component.topbar
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -10,9 +11,12 @@ import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.tooling.preview.Preview
 import com.adamglin.phosphoricons.RegularGroup
 import com.adamglin.phosphoricons.regular.ArrowLeft
+import com.app.edgekitcmp.core.ui.component.network.OfflineModeContent
+import com.app.edgekitcmp.core.ui.component.network.OfflineModeView
 import com.app.edgekitcmp.core.ui.theme.AppTheme
 import com.app.edgekitcmp.core.ui.theme.bold
 
@@ -25,12 +29,22 @@ fun CustomTopBar(
 ) {
     TopAppBar(
         title = {
-            title?.let { title ->
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.headlineMedium.bold,
-                    modifier = Modifier.fillMaxWidth()
-                )
+            Column(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                title?.let { title ->
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.headlineMedium.bold,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+
+                if (LocalInspectionMode.current) {
+                    OfflineModeContent()
+                } else {
+                    OfflineModeView()
+                }
             }
         },
         navigationIcon = {

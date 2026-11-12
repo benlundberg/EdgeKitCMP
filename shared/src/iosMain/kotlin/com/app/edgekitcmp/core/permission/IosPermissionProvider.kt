@@ -3,6 +3,11 @@ package com.app.edgekitcmp.core.permission
 import com.app.edgekitcmp.core.permission.model.Permission
 import com.app.edgekitcmp.core.permission.model.PermissionState
 import kotlinx.coroutines.suspendCancellableCoroutine
+import platform.CoreBluetooth.CBCentralManager
+import platform.CoreBluetooth.CBManagerAuthorizationAllowedAlways
+import platform.CoreBluetooth.CBManagerAuthorizationDenied
+import platform.CoreBluetooth.CBManagerAuthorizationRestricted
+import platform.Foundation.automaticallyNotifiesObserversForKey
 import platform.UserNotifications.UNAuthorizationOptionAlert
 import platform.UserNotifications.UNAuthorizationOptionBadge
 import platform.UserNotifications.UNAuthorizationOptionSound
@@ -22,8 +27,17 @@ class IosPermissionProvider : PermissionProvider {
                     }
                 }
 
-                Permission.Bluetooth -> TODO()
-                Permission.Location -> TODO()
+                Permission.Bluetooth -> {
+                    val status = CBCentralManager.authorization
+                    val state = when(status) {
+                        CBManagerAuthorizationAllowedAlways -> PermissionState.Granted
+                        CBManagerAuthorizationRestricted,
+                        CBManagerAuthorizationDenied -> PermissionState.Denied
+                        else -> PermissionState.NotDetermined
+                    }
+                    continuation.resume(state)
+                }
+                Permission.Location -> continuation.resume(PermissionState.Granted)
             }
         }
 }

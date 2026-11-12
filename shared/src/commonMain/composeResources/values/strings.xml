@@ -7,4 +7,6 @@
     <string name="settings_theme_title">Theme</string>
     <string name="settings_title">Settings</string>
     <string name="home_title">Home</string>
+    <string name="network_off_title">Offline</string>
+    <string name="network_off_text">Please check your internent connection</string>
 </resources>
