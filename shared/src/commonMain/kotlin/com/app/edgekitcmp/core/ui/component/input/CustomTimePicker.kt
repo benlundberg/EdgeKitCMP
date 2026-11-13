@@ -30,7 +30,7 @@ import kotlin.time.Clock
 @Composable
 fun CustomTimePicker(
     model: UiTimePickerModel,
-    onTimeSelected: (Int, Int) -> Unit,
+    onTimeSelected: (Pair<Int, Int>) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showDialog by remember { mutableStateOf(false) }
@@ -80,7 +80,7 @@ fun CustomTimePicker(
 private fun CustomTimePickerDialog(
     initialHour: Int?,
     initialMinute: Int?,
-    onTimeSelected: (Int, Int) -> Unit,
+    onTimeSelected: (Pair<Int, Int>) -> Unit,
     onDismiss: () -> Unit
 ) {
     val now = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
@@ -97,7 +97,7 @@ private fun CustomTimePickerDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    onTimeSelected(timePickerState.hour, timePickerState.minute)
+                    onTimeSelected(Pair(timePickerState.hour, timePickerState.minute))
                     onDismiss()
                 }
             ) {
@@ -125,7 +125,7 @@ private fun CustomTimePickerLightPreview() {
                 selectedMinute = null,
                 label = UiText.Plain("Time"),
             ),
-            onTimeSelected = { _, _ ->
+            onTimeSelected = {
 
             },
             modifier = Modifier.fillMaxWidth()
@@ -143,7 +143,7 @@ private fun CustomTimePickerDarkPreview() {
                 selectedMinute = null,
                 label = UiText.Plain("Time"),
             ),
-            onTimeSelected = { _, _ ->
+            onTimeSelected = {
 
             },
             modifier = Modifier.fillMaxWidth()

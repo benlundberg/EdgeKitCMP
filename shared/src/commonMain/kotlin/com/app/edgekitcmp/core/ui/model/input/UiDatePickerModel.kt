@@ -19,7 +19,7 @@ data class UiDatePickerModel(
     override val hasError: Boolean = false,
     override val isMandatory: Boolean = false,
     override val enabled: Boolean = true,
-    override val isReadyOnly: Boolean = false,
+    override val isReadyOnly: Boolean = true,
     override val singleLine: Boolean = true
 ) : UiInputField {
 
@@ -40,4 +40,10 @@ data class UiDatePickerModel(
             date.day.toString().padStart(2, '0')
         }"
     }
+
+    override fun withValue(value: Any?): UiInputField = copy(
+        selectedDate = (value as? Long),
+        error = null,
+        hasError = false
+    )
 }

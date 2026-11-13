@@ -28,6 +28,8 @@ fun CustomSnackBarEffect(
                     onEvent?.invoke(event)
 
                     this@repeatOnLifecycle.launch {
+                        snackBarHostState.snackBarHostState.currentSnackbarData?.dismiss()
+
                         if (event is BaseEvent) {
                             val message = when (val msg = when (event) {
                                 is BaseEvent.ShowMessage -> event.message

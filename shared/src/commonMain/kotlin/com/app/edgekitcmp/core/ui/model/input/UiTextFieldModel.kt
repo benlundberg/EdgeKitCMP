@@ -22,6 +22,13 @@ data class UiTextFieldModel(
     val keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     val type: TextFieldType = TextFieldType.Default
 ) : UiInputField {
+
     val isPassword: Boolean
         get() = type == TextFieldType.Password
+
+    override fun withValue(value: Any?): UiInputField = copy(
+        value = (value as? String) ?: "",
+        hasError = false,
+        error = null
+    )
 }

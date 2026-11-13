@@ -17,7 +17,14 @@ data class UiDropdownModel(
     override val enabled: Boolean = true,
     override val isReadyOnly: Boolean = false,
     override val singleLine: Boolean = true,
-) : UiInputField
+) : UiInputField {
+
+    override fun withValue(value: Any?): UiInputField = copy(
+        selectedItem = value as? UiDropdownItemModel,
+        hasError = false,
+        error = null
+    )
+}
 
 @Immutable
 data class UiDropdownItemModel(

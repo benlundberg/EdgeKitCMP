@@ -22,5 +22,15 @@ data class UiTimePickerModel(
     override val singleLine: Boolean = true
 ) : UiInputField {
 
+    override fun withValue(value: Any?): UiInputField {
+        val pair = (value as? Pair<*, *>) ?: return this
+        return copy(
+            selectedHour = pair.first as? Int,
+            selectedMinute = pair.second as? Int,
+            hasError = false,
+            error = null
+        )
+    }
+
     override val value: String get() = if (selectedHour != null && selectedMinute != null) "${selectedHour.toString().padStart(2, '0')}:${selectedMinute.toString().padStart(2, '0')}" else ""
 }

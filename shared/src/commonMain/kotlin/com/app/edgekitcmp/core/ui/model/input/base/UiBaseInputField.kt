@@ -12,4 +12,6 @@ interface UiInputField {
     val enabled: Boolean
     val isReadyOnly: Boolean
     val singleLine: Boolean
+
+    fun withValue(value: Any?): UiInputField
 }

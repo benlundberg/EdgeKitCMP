@@ -69,9 +69,13 @@ fun CustomFilterDropdown(
 
                     val exact = itemsWithTitles.firstOrNull { (_, title) ->
                         title.equals(newText, ignoreCase = true)
-                    }?.first
+                    }
 
-                    if (model.selectedItem?.id != exact?.id) onItemSelected(exact)
+                    exact?.second?.let { exactTitle -> text = exactTitle }
+
+                    if (model.selectedItem?.id != exact?.first?.id) {
+                        onItemSelected(exact?.first)
+                    }
 
                     isExpanded = newText.isNotEmpty() &&
                             exact == null &&

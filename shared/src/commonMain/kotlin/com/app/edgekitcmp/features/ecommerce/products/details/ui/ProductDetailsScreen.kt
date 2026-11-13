@@ -123,15 +123,12 @@ private fun ProductDetailsContent(
         Column(
             modifier = Modifier
                 .padding(horizontal = AppTheme.spacings.m)
+                .verticalScroll(rememberScrollState())
                 .weight(1f),
             verticalArrangement = Arrangement.spacedBy(AppTheme.spacings.m)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.weight(1f)
-                ) {
+            Row(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = product.title,
                         style = MaterialTheme.typography.titleLarge
