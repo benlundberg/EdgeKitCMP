@@ -11,6 +11,7 @@ data class HomeUiState(
         UiHomeOptionModel(UiText.Plain("Bluetooth"), UiHomeOptionType.Ble),
         UiHomeOptionModel(UiText.Resource(Res.string.settings_title), UiHomeOptionType.Settings),
         UiHomeOptionModel(UiText.Plain("Snackbar"), UiHomeOptionType.Snackbar),
-        UiHomeOptionModel(UiText.Plain("Components"), UiHomeOptionType.Components)
+        UiHomeOptionModel(UiText.Plain("Components"), UiHomeOptionType.Components),
+        UiHomeOptionModel(UiText.Plain("Notes"), type = UiHomeOptionType.Notes)
     )
 ) : ViewState

@@ -8,6 +8,7 @@ import com.app.edgekitcmp.features.components.ui.nav.ComponentsRoute
 import com.app.edgekitcmp.features.ecommerce.products.ui.nav.ProductsRoute
 import com.app.edgekitcmp.features.home.ui.HomeScreen
 import com.app.edgekitcmp.features.home.ui.model.UiHomeOptionType
+import com.app.edgekitcmp.features.notes.ui.nav.NotesRoute
 import com.app.edgekitcmp.features.settings.ui.nav.SettingsRoute
 import com.app.edgekitcmp.features.snackbar.ui.nav.SnackBarRoute
 import kotlinx.serialization.Serializable
@@ -25,9 +26,11 @@ fun NavGraphBuilder.homeNav(
                     UiHomeOptionType.Ecommerce -> {
                         navHostController.navigate(ProductsRoute)
                     }
+
                     UiHomeOptionType.Settings -> {
                         navHostController.navigate(SettingsRoute)
                     }
+
                     UiHomeOptionType.Snackbar -> {
                         navHostController.navigate(SnackBarRoute)
                     }
@@ -38,6 +41,10 @@ fun NavGraphBuilder.homeNav(
 
                     UiHomeOptionType.Ble -> {
                         navHostController.navigate(BleRoute)
+                    }
+
+                    UiHomeOptionType.Notes -> {
+                        navHostController.navigate(NotesRoute)
                     }
                 }
             }

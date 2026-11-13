@@ -5,5 +5,6 @@ enum class UiHomeOptionType {
     Snackbar,
     Components,
     Ecommerce,
-    Ble
+    Ble,
+    Notes
 }

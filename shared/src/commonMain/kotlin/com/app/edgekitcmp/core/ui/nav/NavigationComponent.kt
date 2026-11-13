@@ -10,6 +10,7 @@ import com.app.edgekitcmp.features.ecommerce.products.details.ui.nav.productDeta
 import com.app.edgekitcmp.features.ecommerce.products.ui.nav.productsNav
 import com.app.edgekitcmp.features.home.ui.nav.HomeRoute
 import com.app.edgekitcmp.features.home.ui.nav.homeNav
+import com.app.edgekitcmp.features.notes.ui.nav.notesNav
 import com.app.edgekitcmp.features.settings.ui.nav.settingsNav
 import com.app.edgekitcmp.features.snackbar.ui.nav.snackBarNav
 
@@ -33,5 +34,8 @@ fun NavigationComponent(
         productsNav(navHostController)
         productDetailsNav(navHostController)
         favoritesNav(navHostController)
+
+        // Notes
+        notesNav(navHostController)
     }
 }

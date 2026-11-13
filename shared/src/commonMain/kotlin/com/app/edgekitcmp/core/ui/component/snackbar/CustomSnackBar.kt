@@ -14,6 +14,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.adamglin.phosphoricons.RegularGroup
@@ -23,9 +25,14 @@ import com.adamglin.phosphoricons.regular.Warning
 import com.adamglin.phosphoricons.regular.WarningCircle
 import com.adamglin.phosphoricons.regular.X
 import com.app.edgekitcmp.core.ui.theme.AppTheme
-import com.app.edgekitcmp.core.ui.theme.blackColor
 
 private val SNACKBAR_HEIGHT = 56.dp
+
+private data class SnackBarCustomConfig(
+    val containerColor: Color,
+    val contentColor: Color,
+    val icon: ImageVector
+)
 
 @Composable
 fun CustomSnackBar(
@@ -35,40 +42,45 @@ fun CustomSnackBar(
     onClose: () -> Unit
 ) {
     val config = when (type) {
-        SnackBarType.INFO -> Pair(
+        SnackBarType.INFO -> SnackBarCustomConfig(
             AppTheme.color.primary,
+            AppTheme.color.white,
             RegularGroup.Info
         )
 
-        SnackBarType.ERROR -> Pair(
+        SnackBarType.ERROR -> SnackBarCustomConfig(
             AppTheme.color.red,
+            AppTheme.color.white,
             RegularGroup.WarningCircle
         )
 
-        SnackBarType.SUCCESS -> Pair(
+        SnackBarType.SUCCESS -> SnackBarCustomConfig(
             AppTheme.color.green,
+            AppTheme.color.black,
             RegularGroup.CheckCircle
         )
 
-        SnackBarType.WARNING -> Pair(
+        SnackBarType.WARNING -> SnackBarCustomConfig(
             AppTheme.color.orange,
+            AppTheme.color.black,
             RegularGroup.Warning
         )
     }
 
     Row(
         modifier = Modifier
-            .background(config.first)
+            .background(config.containerColor)
             .fillMaxWidth()
             .height(SNACKBAR_HEIGHT)
             .padding(horizontal = AppTheme.spacings.m),
         horizontalArrangement = Arrangement.spacedBy(AppTheme.spacings.m),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(imageVector = config.second, tint = AppTheme.color.black, contentDescription = null)
+        Icon(imageVector = config.icon, tint = config.contentColor, contentDescription = null)
         Text(
             text = message,
-            style = MaterialTheme.typography.bodyMedium.blackColor,
+            style = MaterialTheme.typography.bodyMedium,
+            color = config.contentColor,
             modifier = Modifier.weight(1f)
         )
         if (duration == SnackbarDuration.Indefinite) {

@@ -12,6 +12,7 @@ import com.app.edgekitcmp.features.ble.di.bleModule
 import com.app.edgekitcmp.features.components.di.componentsModule
 import com.app.edgekitcmp.features.ecommerce.di.ecommerceModule
 import com.app.edgekitcmp.features.home.di.homeModule
+import com.app.edgekitcmp.features.notes.di.notesModule
 import com.app.edgekitcmp.features.settings.di.settingsModule
 import com.app.edgekitcmp.features.snackbar.di.snackBarModule
 
@@ -28,6 +29,7 @@ val coreModules = listOf(
     bleModule,
     permissionModule,
     notificationModule,
-    observerModule
+    observerModule,
+    notesModule
 ) + bleCoreModules
 

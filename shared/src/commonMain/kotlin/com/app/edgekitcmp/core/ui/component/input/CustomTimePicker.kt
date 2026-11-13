@@ -132,3 +132,21 @@ private fun CustomTimePickerLightPreview() {
         )
     }
 }
+
+@Composable
+@Preview(showBackground = true)
+private fun CustomTimePickerDarkPreview() {
+    BasePreview(darkTheme = true) {
+        CustomTimePicker(
+            model = UiTimePickerModel(
+                selectedHour = null,
+                selectedMinute = null,
+                label = UiText.Plain("Time"),
+            ),
+            onTimeSelected = { _, _ ->
+
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
