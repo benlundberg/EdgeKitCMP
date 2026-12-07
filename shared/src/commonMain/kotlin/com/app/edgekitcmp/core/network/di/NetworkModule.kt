@@ -2,6 +2,7 @@ package com.app.edgekitcmp.core.network.di
 
 import com.app.edgekitcmp.core.config.AppConfig
 import com.app.edgekitcmp.core.network.client.createHttpClient
+import com.app.edgekitcmp.core.network.demo.demoEngine
 import com.app.edgekitcmp.core.network.factory.httpClientEngine
 import com.app.edgekitcmp.core.ui.component.network.OfflineModeViewModel
 import io.ktor.client.engine.HttpClientEngine
@@ -12,7 +13,9 @@ import org.koin.dsl.module
 
 val networkModule = module {
     single { Json { ignoreUnknownKeys = true; explicitNulls = false } }
-    single<HttpClientEngine> { httpClientEngine() }
+    single<HttpClientEngine> {
+        if (AppConfig.useDemoBackend) demoEngine(get()) else httpClientEngine()
+    }
     single {
         createHttpClient(
             engine = get(),

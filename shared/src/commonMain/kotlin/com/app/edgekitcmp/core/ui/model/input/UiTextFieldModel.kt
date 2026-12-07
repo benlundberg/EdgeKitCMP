@@ -26,7 +26,7 @@ data class UiTextFieldModel(
     val isPassword: Boolean
         get() = type == TextFieldType.Password
 
-    override fun withValue(value: Any?): UiInputField = copy(
+    override fun withValue(value: Any?) = copy(
         value = (value as? String) ?: "",
         hasError = false,
         error = null

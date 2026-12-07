@@ -10,7 +10,7 @@ import androidx.navigation.compose.rememberNavController
 import com.app.edgekitcmp.core.ui.locale.LocalAppLocale
 import com.app.edgekitcmp.core.ui.nav.NavigationComponent
 import com.app.edgekitcmp.core.ui.theme.AppTheme
-import com.app.edgekitcmp.features.settings.domain.model.ThemeMode
+import com.app.edgekitcmp.features.showcase.settings.domain.model.ThemeMode
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable

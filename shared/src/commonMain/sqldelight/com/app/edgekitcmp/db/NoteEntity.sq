@@ -1,7 +1,34 @@
 CREATE TABLE NoteEntity (
-    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    title TEXT NOT NULL
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    createdAt INTEGER NOT NULL
 );
 
-selectAll:
-SELECT * FROM NoteEntity;
+allNotes:
+SELECT *
+FROM NoteEntity
+ORDER BY createdAt DESC;
+
+noteById:
+SELECT * FROM NoteEntity WHERE id = ?;
+
+insertNote:
+INSERT OR REPLACE INTO NoteEntity(title, content, createdAt)
+VALUES (?, ?, ?);
+
+updateNote:
+UPDATE NoteEntity
+SET title = ?, content = ?, createdAt = ?
+WHERE id = ?;
+
+deleteNote:
+DELETE FROM NoteEntity
+WHERE id = :id;
+
+deleteNotes:
+DELETE FROM NoteEntity
+WHERE id IN ?;
+
+lastInsertedId:
+SELECT last_insert_rowid();

@@ -5,8 +5,7 @@
     <string name="settings_language_system">System</string>
     <string name="settings_language_title">Språk</string>
     <string name="settings_theme_title">Tema</string>
-    <string name="settings_title">Inställningar</string>
-    <string name="home_title">Hem</string>
+
     <string name="network_off_title">Offline</string>
     <string name="network_off_text">Se över din internent anslutning</string>
 </resources>
