@@ -2,8 +2,11 @@ package com.app.edgekitcmp.core.permission
 
 import android.Manifest
 import android.app.Application
+import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -24,7 +27,7 @@ class AndroidPermissionProvider(
 
     fun bind(activity: ComponentActivity) {
         this.activity = activity
-        launcher = activity.registerForActivityResult(
+        this.launcher = activity.registerForActivityResult(
             ActivityResultContracts.RequestMultiplePermissions()
         ) { result ->
             handleResult(result)
@@ -61,6 +64,7 @@ class AndroidPermissionProvider(
                     Manifest.permission.BLUETOOTH_SCAN,
                     Manifest.permission.BLUETOOTH_CONNECT
                 )
+
                 Permission.Location -> listOf(
                     Manifest.permission.ACCESS_FINE_LOCATION
                 )
@@ -81,4 +85,27 @@ class AndroidPermissionProvider(
                 }
             }
         }
+
+    override fun checkAvailability(permission: Permission): Boolean {
+        return when (permission) {
+            Permission.Notifications -> true
+            Permission.Bluetooth -> true
+
+            Permission.Location -> {
+                val locationManager =
+                    app.getSystemService(Context.LOCATION_SERVICE) as? android.location.LocationManager
+                        ?: return false
+
+                androidx.core.location.LocationManagerCompat.isLocationEnabled(locationManager)
+            }
+        }
+    }
+
+    override fun openSettings(permission: Permission) {
+        when (permission) {
+            Permission.Notifications -> Unit
+            Permission.Bluetooth -> activity?.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+            Permission.Location -> activity?.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+        }
+    }
 }

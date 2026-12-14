@@ -103,8 +103,7 @@ fun CustomPhoneField(
                 isModalVisible = false
                 onPrefixChanged(prefix)
             },
-            items = UiPhoneFieldModel.countries,
-            selectedPrefix = model.prefixModel
+            items = UiPhoneFieldModel.countries
         )
     }
 }
@@ -114,8 +113,7 @@ fun CustomPhoneField(
 private fun PrefixModalSheet(
     onDismiss: () -> Unit,
     onPrefixSelected: (UiPhonePrefixModel) -> Unit,
-    items: List<UiPhonePrefixModel>,
-    selectedPrefix: UiPhonePrefixModel
+    items: List<UiPhonePrefixModel>
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -130,8 +128,7 @@ private fun PrefixModalSheet(
     ) {
         PrefixModalSheetContent(
             onPrefixSelected,
-            items,
-            selectedPrefix
+            items
         )
     }
 }
@@ -139,8 +136,7 @@ private fun PrefixModalSheet(
 @Composable
 private fun PrefixModalSheetContent(
     onPrefixSelected: (UiPhonePrefixModel) -> Unit,
-    items: List<UiPhonePrefixModel>,
-    selectedPrefix: UiPhonePrefixModel
+    items: List<UiPhonePrefixModel>
 ) {
     val focusManager = LocalFocusManager.current
     val listState = rememberLazyListState()
@@ -211,8 +207,7 @@ private fun PrefixModalSheetContent(
 private fun PrefixModalSheetPreviewContent() {
     PrefixModalSheetContent(
         onPrefixSelected = {},
-        items = UiPhoneFieldModel.countries,
-        selectedPrefix = UiPhoneFieldModel.defaultPrefix
+        items = UiPhoneFieldModel.countries
     )
 }
 

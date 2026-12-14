@@ -3,6 +3,7 @@ package com.app.edgekitcmp.core.ui.model.input
 import androidx.compose.runtime.Immutable
 import com.app.edgekitcmp.core.ui.model.input.base.UiInputField
 import com.app.edgekitcmp.core.ui.model.text.UiText
+import com.app.edgekitcmp.core.ui.model.validation.Validation
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -12,20 +13,20 @@ data class UiPhonePrefixModel(
     val name: String,
     val code: String,
     val prefix: String,
+    override val id: String? = null,
     override val label: UiText? = null,
     override val placeholder: UiText? = UiText.Plain("+XX"),
     override val error: UiText? = null,
-    override val hasError: Boolean = false,
     override val isMandatory: Boolean = false,
     override val enabled: Boolean = true,
-    override val isReadyOnly: Boolean = true,
-    override val singleLine: Boolean = false
+    override val isReadOnly: Boolean = true,
+    override val singleLine: Boolean = false,
+    override val validations: List<Validation> = emptyList()
 ) : UiInputField {
 
-    override fun withValue(value: Any?): UiInputField = copy(
-        error = null,
-        hasError = false
-    )
+    override fun withValue(value: Any) = copy(error = null)
+
+    override fun withError(error: UiText?) = copy(error = error)
 
     val flagEmoji: String
         get() = if (code.length == 2) {
@@ -45,30 +46,31 @@ data class UiPhonePrefixModel(
 @Immutable
 data class UiPhoneFieldModel(
     val prefixModel: UiPhonePrefixModel,
+    override val id: String? = null,
     override val value: String = "",
     override val label: UiText? = null,
     override val placeholder: UiText? = null,
     override val error: UiText? = null,
-    override val hasError: Boolean = false,
     override val isMandatory: Boolean = false,
     override val enabled: Boolean = true,
-    override val isReadyOnly: Boolean = false,
+    override val isReadOnly: Boolean = false,
     override val singleLine: Boolean = true,
+    override val validations: List<Validation> = emptyList()
 ) : UiInputField {
 
-    override fun withValue(value: Any?): UiInputField {
+    override fun withValue(value: Any): UiInputField {
         return (value as? UiPhonePrefixModel)?.let {
             copy(
                 prefixModel = it,
                 error = null,
-                hasError = false
             )
         } ?: copy(
-            value = (value as? String) ?: this.value,
+            value = value.toString(),
             error = null,
-            hasError = false
         )
     }
+
+    override fun withError(error: UiText?) = copy(error = error)
 
     companion object {
         // language=json

@@ -7,7 +7,6 @@ import platform.CoreBluetooth.CBCentralManager
 import platform.CoreBluetooth.CBManagerAuthorizationAllowedAlways
 import platform.CoreBluetooth.CBManagerAuthorizationDenied
 import platform.CoreBluetooth.CBManagerAuthorizationRestricted
-import platform.Foundation.automaticallyNotifiesObserversForKey
 import platform.UserNotifications.UNAuthorizationOptionAlert
 import platform.UserNotifications.UNAuthorizationOptionBadge
 import platform.UserNotifications.UNAuthorizationOptionSound
@@ -40,4 +39,15 @@ class IosPermissionProvider : PermissionProvider {
                 Permission.Location -> continuation.resume(PermissionState.Granted)
             }
         }
+
+    override fun checkAvailability(permission: Permission): Boolean {
+        return when (permission) {
+            Permission.Notifications -> true
+            Permission.Bluetooth -> true
+            Permission.Location -> true
+        }
+    }
+
+    override fun openSettings(permission: Permission) {
+    }
 }

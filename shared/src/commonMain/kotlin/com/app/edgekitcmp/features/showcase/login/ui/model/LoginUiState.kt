@@ -15,11 +15,13 @@ data class LoginUiState(
     val loginSuccess: Boolean = false,
     val email: UiTextFieldModel = UiTextFieldModel(
         label = UiText.Resource(Res.string.gen_email),
-        keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Email)
+        keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Email),
+        isMandatory = true
     ),
     val password: UiTextFieldModel = UiTextFieldModel(
         label = UiText.Resource(Res.string.gen_password),
         keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Password),
-        type = TextFieldType.Password
+        type = TextFieldType.Password,
+        isMandatory = true
     )
 ) : ViewState

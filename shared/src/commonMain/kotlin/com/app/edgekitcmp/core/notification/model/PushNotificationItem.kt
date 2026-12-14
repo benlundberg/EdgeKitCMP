@@ -6,6 +6,6 @@ data class PushNotificationItem(
     val type: PushNotificationType,
     val title: String,
     val text: String,
-    val id: String? = null,                                   // same id replaces the previous notification
+    val id: String? = null,
     val data: Map<String, String> = emptyMap()
 )

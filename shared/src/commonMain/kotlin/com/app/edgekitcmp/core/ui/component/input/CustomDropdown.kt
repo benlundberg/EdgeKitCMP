@@ -112,10 +112,8 @@ private fun CustomDropdownPreviewContent() {
                 label = UiText.Plain("Select Option (Error)"),
                 items = items,
                 error = UiText.Plain("Please select an option"),
-                hasError = true
             ),
             onItemSelected = {},
-            modifier = Modifier.fillMaxWidth()
         )
     }
 }

@@ -204,7 +204,6 @@ private fun PreviewContent() {
                 value = "Text",
                 label = UiText.Plain("Title"),
                 error = UiText.Plain("Error"),
-                hasError = true
             ),
             onValueChange = {},
             modifier = Modifier.fillMaxWidth(),

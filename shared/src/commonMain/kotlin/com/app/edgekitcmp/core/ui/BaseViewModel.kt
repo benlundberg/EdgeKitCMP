@@ -49,8 +49,10 @@ abstract class BaseViewModel<VS>(
     /** One-time events. Should have a single collector. */
     val eventsFlow: Flow<OneTimeEvent> = eventChannel.receiveAsFlow()
 
-    protected fun sendEvent(event: OneTimeEvent) {
-        viewModelScope.launch { eventChannel.send(event) }
+    protected fun sendEvent(event: OneTimeEvent?) {
+        event?.let {
+            viewModelScope.launch { eventChannel.send(event) }
+        }
     }
 
     /** Collects this flow and folds each value into the UI state. */

@@ -54,7 +54,7 @@ fun BaseInputField(
         visualTransformation = visualTransformation,
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
-        readOnly = model.isReadyOnly,
+        readOnly = model.isReadOnly,
         enabled = model.enabled
     )
 }

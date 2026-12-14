@@ -2,6 +2,8 @@ package com.app.edgekitcmp.features.showcase.login.ui
 
 import com.app.edgekitcmp.core.ui.BaseViewModel
 import com.app.edgekitcmp.core.ui.model.event.BaseEvent
+import com.app.edgekitcmp.core.ui.model.input.UiTextFieldModel
+import com.app.edgekitcmp.core.ui.model.input.base.validate
 import com.app.edgekitcmp.core.ui.model.text.UiText
 import com.app.edgekitcmp.features.showcase.login.ui.error.LoginUiExceptionHandler
 import com.app.edgekitcmp.features.showcase.login.ui.model.LoginUiState
@@ -25,8 +27,14 @@ class LoginViewModel(
     }
 
     fun onLogin() {
-        val isValid = isInputValid(state.email.value, state.password.value)
-        if (!isValid) return
+        setState {
+            it.copy(
+                email = it.email.validate() as UiTextFieldModel,
+                password = it.password.validate() as UiTextFieldModel
+            )
+        }
+
+        if (state.email.hasError || state.password.hasError) return
 
         setState { it.copy(isLoading = true) }
 
@@ -47,31 +55,5 @@ class LoginViewModel(
                 )
             }
         }
-    }
-
-    private fun isInputValid(email: String, password: String): Boolean {
-        if (email.isEmpty()) {
-            setState {
-                it.copy(
-                    email = it.email.copy(
-                        hasError = true,
-                        error = UiText.Plain("Please provide a valid e-mail")
-                    )
-                )
-            }
-        }
-
-        if (password.isEmpty()) {
-            setState {
-                it.copy(
-                    password = it.password.copy(
-                        hasError = true,
-                        error = UiText.Plain("Please provide a valid password")
-                    )
-                )
-            }
-        }
-
-        return !state.email.hasError && !state.password.hasError
     }
 }

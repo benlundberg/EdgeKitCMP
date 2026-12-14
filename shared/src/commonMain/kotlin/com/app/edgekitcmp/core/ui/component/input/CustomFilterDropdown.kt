@@ -139,7 +139,6 @@ private fun CustomFilterDropdownPreviewContent() {
                 label = UiText.Plain("Filter Fruit (Error)"),
                 items = items,
                 error = UiText.Plain("Invalid selection"),
-                hasError = true
             ),
             onItemSelected = {},
             modifier = Modifier.fillMaxWidth()
